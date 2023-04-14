@@ -6,7 +6,7 @@ There are endpoints which enable the following types of requests:
 
 - Send a [wildcard query](Query-Language#wildcard-query) and receive matching ngrams using a [search request](#search-request).
 - Send multiple [raw queries](Query-Language#raw-query) at once and receive matching ngrams using a [batch request](#batch-request).
-- Send an [ngram id](#) and receive year-based match count information for that ngram.
+- Send an ngram id and receive year-based match count information for that ngram.
 - Get static information about available corpora.
 
 > The REST API is currently in beta status — expect things to change.
