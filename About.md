@@ -15,7 +15,7 @@ NGRAMS is my third implementation of a search engine of this kind.
 **2019 - today** — [ngrams.dev](https://ngrams.dev) \
 Dataset: [Google Books Ngram Dataset v3](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) \
 Size: 23 TB compressed, ~230 TB uncompressed \
-Backend: C++20 for core app, [uWebSockets](https://github.com/uNetworking/uWebSockets) for REST API server
+Backend: C++20 for core app, [uWebSockets](https://github.com/uNetworking/uWebSockets) for REST API server \
 _This thing has been released mid April 2023._
 
 **2015 - today** — [phrasefinder.io](https://phrasefinder.io) \
