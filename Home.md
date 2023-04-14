@@ -4,7 +4,7 @@
 
 :point_right: https://ngrams.dev
 
----
+<br>
 
 :speech_balloon: [Discussions](https://github.com/orgs/ngrams-dev/discussions) — Here you can discuss all things about NGRAMS, ask questions, or give general feedback.
 
@@ -12,6 +12,6 @@
 
 :dart: [Issues](https://github.com/ngrams-dev/general/issues) — Here you can post bugs and feature requests, and track the state of development.
 
----
+<br>
 
 _NGRAMS is not open-source software but open for feedback and feature requests._
