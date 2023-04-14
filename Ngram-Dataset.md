@@ -141,7 +141,7 @@ There are three types of ngrams in the raw dataset.
 2. With part-of-speech tagged terms, e.g. `the quick brown fox_NOUN`
 3. With standalone part-of-speech tags, e.g. `the quick brown _NOUN_`
 
-Ngrams of type 2 can have multiple tagged tokens, but because of the combinatorial explosion Google did not tag 4- and 5-grams this way. So in fact, the 4-gram `the quick brown fox_NOUN` does not exist in the dataset, but the 3-gram `quick brown fox_NOUN` does.
+Ngrams of type 2 can have multiple tagged terms, but because of the combinatorial explosion Google did not tag 4- and 5-grams this way. So in fact, the 4-gram `the quick brown fox_NOUN` does not exist in the dataset, but the 3-gram `quick brown fox_NOUN` does.
 
 # NGRAMS Index
 
