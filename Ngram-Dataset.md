@@ -50,9 +50,10 @@ Based on the model above, NGRAMS employs a more advanced model which is displaye
 
 ```mermaid
 classDiagram
+direction LR
 
 Ngram --|> NgramLite : extends
-Corpus "1" -- "1..*" NgramLite : has
+Corpus "1" -- "1..*" Ngram : has
 Corpus "1" -- "1" CorpusInfo : has
 
 class CorpusInfo {
