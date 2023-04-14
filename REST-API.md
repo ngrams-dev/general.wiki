@@ -11,7 +11,7 @@ There are endpoints which enable the following types of requests:
 
 > The REST API is currently in beta status — expect things to change.
 
-> By using the API, you agree to our [Terms of Service](https://docs.ngrams.dev/terms). In short, they read: NGRAMS can be used free of charge, for both commercial and non-commercial purposes. Use requires attribution.
+> By using the API, you agree to our [Terms of Service](terms). In short, they read: NGRAMS can be used free of charge, for both commercial and non-commercial purposes. Use requires attribution.
 
 ## Base URL
 
