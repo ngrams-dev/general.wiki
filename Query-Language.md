@@ -1,5 +1,3 @@
-# Intro
-
 NGRAMS' query language is similar to a very simple form of regular expression. A query, formed as a sequence of terms and query operators, is matched against all indexed ngrams in the selected corpus.
 
 The query
