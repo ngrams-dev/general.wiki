@@ -22,7 +22,7 @@ _This thing has been released mid April 2023._
 Dataset: [Google Books Ngram Dataset v2](https://storage.googleapis.com/books/ngrams/books/datasetsv2.html) \
 Size: 7 TB compressed, ~70 TB uncompressed \
 Backend: C++14 for core app, [Boost Beast](https://github.com/boostorg/beast) for REST API server \
-_This thing will be discontinued at the end of 2023._
+_This thing will be discontinued by the end of 2023._
 
 **2007 - 2013** — [netspeak.org](https://netspeak.org) \
 Dataset: [Web 1T 5-gram Version 1](https://catalog.ldc.upenn.edu/LDC2006T13) \
