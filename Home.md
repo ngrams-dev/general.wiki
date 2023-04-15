@@ -1,16 +1,28 @@
+<div align="center">
+
+![NGRAMS logo](https://raw.githubusercontent.com/ngrams-dev/general/main/images/logo.min.svg)
+
+### Search the world's largest ngram dataset.
+
+A tool for NLP research, second language<br>learning, and app makers.
+
+<br>
+
+[ngrams.dev](https://ngrams.dev) &nbsp; &middot; &nbsp; [docs.ngrams.dev](https://docs.ngrams.dev)
+</div>
+<br>
+
 **NGRAMS** is a search engine and REST API for quick inquiries into the [Google Books Ngram Dataset v3](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) — the largest publicly available source of ngram data. The service is intended for all kinds of applications related to language processing, research, teaching, and modeling.
 
 **NGRAMS** has a REST API that can be used free of charge, for both commercial and non-commercial purposes.
 
-:point_right: https://ngrams.dev
-
 <br>
 
-:speech_balloon: [Discussions](https://github.com/orgs/ngrams-dev/discussions) — Here you can discuss all things about NGRAMS, ask questions, or give general feedback.
+[Discussions](https://github.com/orgs/ngrams-dev/discussions) — Here you can discuss all things about NGRAMS, ask questions, or give general feedback.
 
-:bell: [Announcements](https://github.com/orgs/ngrams-dev/discussions/categories/announcements) — Here we will post about updates and maintenence downtimes of the service.
+[Announcements](https://github.com/orgs/ngrams-dev/discussions/categories/announcements) — Here we will post about updates and maintenence downtimes of the service.
 
-:dart: [Issues](https://github.com/ngrams-dev/general/issues) — Here you can post bugs and feature requests, and track the state of development.
+[Issues](https://github.com/ngrams-dev/general/issues) — Here you can post bugs and feature requests, and track the state of development.
 
 <br>
 
