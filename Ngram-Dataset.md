@@ -1,5 +1,3 @@
-# Intro
-
 The dataset backing NGRAMS is the [Google Books Ngram Dataset v3](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) which is the largest publicly available source of ngram data. It contains word ngrams of length 1 to 5 extracted from books digitized by Google up to and including the year 2019.
 
 The table below gives an overview of the dataset's size.
