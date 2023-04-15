@@ -1,6 +1,10 @@
 <div align="center">
 
-![NGRAMS logo](https://raw.githubusercontent.com/ngrams-dev/general/main/images/logo.min.svg)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ngrams-dev/general/main/images/logo.min.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ngrams-dev/general/main/images/logo.min.dark.svg">
+  <img alt="NGRAMS logo">
+</picture>
 
 ### Search the world's largest ngram dataset.
 
