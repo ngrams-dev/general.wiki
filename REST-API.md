@@ -1,5 +1,3 @@
-# Intro
-
 NGRAMS has been built following API-first principles. The goal is to make the accessibility of ngram data as easy as possible. The API sends and receives data in UTF-8 encoded JSON format.
 
 There are endpoints which enable the following types of requests:
