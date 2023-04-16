@@ -32,7 +32,7 @@ The text examples are not part of the original dataset. When you click the docum
 
 **Why weren't American English and British English indexed?**
 
-Actually to cut storage costs because they are the second and third largest corpora in the dataset, and we had to prioritize things in the early phase of NGRAMS. We indexed English though which contains ngrams from books published in either American or British English. It also contains ngrams which are neither in the American nor the British corpus because of the match count threshold of 40 (an ngram must appear at least 40 times to make it into the corpus). The corpora might be added in the future if there is enough interest.
+Actually to cut storage costs because they are the second and third largest corpora in the dataset, and we had to prioritize things in the early phase of NGRAMS. We indexed English though which contains ngrams from books published in either American or British English. This corpus also contains ngrams which are neither in the American nor the British corpus because of the match count threshold of 40 (an ngram must appear at least 40 times to make it into the corpus). The corpora might be added in the future if there is enough interest.
 
 **I have my own ngram data that need to be indexed.**
 
