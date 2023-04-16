@@ -44,4 +44,4 @@ NGRAMS does not use any third-party provider for website analytics. NGRAMS does 
 
 # Contact Us
 
-If you have any questions about these Terms of Service, contact us at [martin@ngrams.dev](mailto:martin@ngrams.dev).
+If you have any questions about these Terms of Service, contact us at [contact@ngrams.dev](mailto:contact@ngrams.dev).
