@@ -25,3 +25,5 @@
 ### [Terms](Terms)
 
 ### [About](About)
+
+### [FAQ](FAQ)
