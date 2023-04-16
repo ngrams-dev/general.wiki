@@ -45,6 +45,8 @@ Here is the complete list of query operators.
 | `_START_` | SentenceStart | Matches the start of a sentence.<br>See [Sentence Boundary Tags](#sentence-boundary-tags). | [\_START\_ as expected \*](https://ngrams.dev/?corpus=eng&query=_START_+as+expected+*)            |
 | `_END_`   | SentenceEnd   | Matches the end of a sentence.<br>See [Sentence Boundary Tags](#sentence-boundary-tags).   | [as expected \* \_END\_](https://ngrams.dev/?corpus=eng&query=as+expected+*+_END_)                |
 
+Part-of-speech wildcards like `*_ADJ` will only match 2-grams and 3-grams. Longer ngrams have not been tagged by Google. See [Ngram Types](Ngram-Dataset#ngram-types) for details. 
+
 ## Alternation
 
 An alternation checks multiple terms at once. The `/` can be read like a logical OR operator.
