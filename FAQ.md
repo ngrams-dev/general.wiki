@@ -28,7 +28,7 @@ NGRAMS uses its own custom-made NoSQL system for indexing and storing ngram data
 
 **Where do the text examples in the web search come from?**
 
-The text examples are not part of the original dataset. When you click the document icon next to an ngram in the result list, we fetch them from Google Books on-the-fly. They are meant to show the user some context where an ngram is being used. NGRAMS has no influence on the quality of the examples, and sometimes there are no examples at all.
+The text examples are not part of the original dataset. When you click the document icon next to an ngram in the result list, we fetch them from Google Books on-the-fly. They are meant to show the user some context where an ngram is being used. NGRAMS has no influence on the quality of the examples and sometimes there are no examples at all.
 
 **Why weren't American English and British English indexed?**
 
