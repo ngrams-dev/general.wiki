@@ -20,7 +20,7 @@ No, but we appreciate community feeback and feature requests to improve the serv
 
 **Is NGRAMS stable?**
 
-NGRAMS has been in part-time development for four years and was released mid April 2023. The system is currently in beta status and things might change or even crash. Critical issues will be fixed as soon as possible. The person behind the project has more than 10 years of experience indexing ngram data. NGRAMS' server serving the REST API is operated by Germany's leading cloud provider [Hetzner.com](https://hetzner.com).
+NGRAMS has been in part-time development for four years and was released mid April 2023. The system is currently in beta status and things might change or even crash. Critical issues will be fixed as soon as possible. The person behind the project has more than 10 years of experience indexing ngram data. NGRAMS' server serving the REST API is operated by Germany's leading cloud provider [Hetzner](https://hetzner.com).
 
 **What kind of database does NGRAMS use?**
 
