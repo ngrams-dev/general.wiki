@@ -4,7 +4,7 @@ NGRAMS is for everyone who needs ngram data with frequency information. In parti
 
 **What is NGRAMS' underlying dataset?**
 
-It is the [Google Books Ngram Dataset v3](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) which is freely available from Google.
+It is the [Google Books Ngram Dataset v3](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) which has been released February 2020 by Google under the [Creative Commons Attribution 3.0 Unported License](http://creativecommons.org/licenses/by/3.0/). They also [published a paper](https://aclanthology.org/P12-3029.pdf) about the construction of the first version of the dataset in 2012.
 
 **What is the difference between NGRAMS and Google Ngram Viewer?**
 
