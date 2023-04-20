@@ -4,13 +4,13 @@ The table below gives an overview of the dataset's size.
 
 | Corpus                          | Raw Data (compressed) |
 | :------------------------------ | --------------------: |
-| English                         |             13.54 TiB |
-| American English :construction: |              8.23 TiB |
-| British English :construction:  |              3.21 TiB |
-| French                          |              3.19 TiB |
-| German                          |              2.92 TiB |
-| Spanish                         |              1.60 TiB |
-| Italian                         |              1.42 TiB |
+| English                         |              13.5 TiB |
+| American English :construction: |               8.2 TiB |
+| British English :construction:  |               3.2 TiB |
+| French                          |               3.2 TiB |
+| German                          |               2.9 TiB |
+| Spanish                         |               1.6 TiB |
+| Italian                         |               1.4 TiB |
 | Russian                         |               831 GiB |
 | Hebrew                          |                92 GiB |
 | Chinese (simplified)            |                78 GiB |
@@ -150,13 +150,13 @@ The index contains ngrams of type 1 and 2, see [Ngram Types](#ngram-types), with
 
 The following table gives and overview of the number of ngrams that have been indexed.
 
-| Corpus                  |    #1grams |       #2grams |        #3grams |       #4grams |       #5grams |              total |
-| :---------------------- | ---------: | ------------: | -------------: | ------------: | ------------: | -----------------: |
-| English                 | 76_862_879 | 1_604_084_580 | 11_777_289_629 | 5_089_891_990 | 5_020_506_742 | **23_568_635_820** |
-| French                  | 22_257_780 |   373_648_990 |  2_512_164_157 | 1_010_122_180 |   915_365_430 |  **4_833_558_537** |
-| German                  | 38_799_876 |   686_897_456 |  2_837_000_526 |   699_070_192 |   409_214_917 |  **4_670_982_967** |
-| Spanish                 | 14_105_425 |   263_091_046 |  1_460_173_989 |   462_704_896 |   332_896_021 |  **2_532_971_377** |
-| Italian                 | 12_389_643 |   267_440_495 |  1_371_780_157 |   352_961_234 |   206_442_045 |  **2_211_013_574** |
-| Russian                 | 12_752_587 |   312_974_695 |    973_936_404 |   180_511_724 |    97_506_251 |  **1_577_681_661** |
-| Chinese<br>(simplified) |    506_451 |    25_649_381 |    136_654_804 |    30_984_315 |    17_237_379 |    **211_032_330** |
-| Hebrew                  |  2_792_646 |    43_757_288 |     66_381_065 |     7_606_178 |     3_451_051 |    **123_988_228** |
+| Corpus                  | #1grams | #2grams | #3grams | #4grams | #5grams |      total |
+| :---------------------- | ------: | ------: |-------: | ------: | ------: | ---------: |
+| English                 |  76.9 M |   1.6 B |  11.8 B |   5.1 B |   5.0 B | **23.6 B** |
+| French                  |  22.3 M | 373.6 M |   2.5 B |   1.0 B | 915.4 M |  **4.8 B** |
+| German                  |  38.8 M | 686.9 M |   2.8 B | 699.1 M | 409.2 M |  **4.7 B** |
+| Spanish                 |  14.1 M | 263.1 M |   1.5 B | 462.7 M | 332.9 M |  **2.5 B** |
+| Italian                 |  12.4 M | 267.4 M |   1.4 B | 353.0 M | 206.4 M |  **2.2 B** |
+| Russian                 |  12.8 M | 313.0 M | 973.9 M | 181.0 M |  97.5 M |  **1.6 B** |
+| Chinese<br>(simplified) |   0.5 M |  25.6 M | 136.7 M |  31.0 M |  17.2 M |  **211 M** |
+| Hebrew                  |   2.8 M |  43.8 M |  66.4 M |   7.6 M |   3.5 M |  **124 M** |
