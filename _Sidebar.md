@@ -16,6 +16,7 @@
 
 ### [REST API](Rest-API)
 
+- [Quickstart](REST-API#quickstart)
 - [Search Request](REST-API#search-request)
 - [Batch Request](REST-API#batch-request)
 - [Ngram Request](REST-API#ngram-request)
