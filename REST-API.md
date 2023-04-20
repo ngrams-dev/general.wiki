@@ -27,16 +27,16 @@ We will block clients based on IP address if we detect abnormal usage.
 
 At the moment, the following corpora are available.
 
-| Name               | Label     | Number of Ngrams |
-| ------------------ | --------- | ---------------: |
-| English            | `eng`     |   23 568 635 820 |
-| French             | `fre`     |    4 690 610 916 |
-| German             | `ger`     |    4 464 999 699 |
-| Spanish            | `spa`     |    2 426 952 987 |
-| Italien            | `ita`     |    2 142 886 796 |
-| Russian            | `rus`     |    1 526 968 135 |
-| Simplified Chinese | `chi_sim` |      204 765 477 |
-| Hebrew             | `heb`     |      115 377 808 |
+| Name               | Label     | #Ngrams |
+| ------------------ | --------- | ------: |
+| English            | `eng`     |  23.6 B |
+| French             | `fre`     |   4.7 B |
+| German             | `ger`     |   4.5 B |
+| Spanish            | `spa`     |   2.4 B |
+| Italien            | `ita`     |   2.1 B |
+| Russian            | `rus`     |   1.5 B |
+| Simplified Chinese | `chi_sim` |   205 M |
+| Hebrew             | `heb`     |   115 M |
 
 # Search Request
 
