@@ -66,7 +66,7 @@ In NGRAMS every ngram has an absolute total match count and a relative total mat
 
 ## I have an ngram and need its frequencies by year.
 
-Currently this requires two requests but we will support this use case directly some time in the future. See this [feature request](https://github.com/ngrams-dev/general/issues/2).
+This requires two requests but we will support this use case directly some time in the future. See this [feature request](https://github.com/ngrams-dev/general/issues/2).
 
 1. Send a [Search Request](#search-request).
 
