@@ -42,7 +42,7 @@ At the moment, the following corpora are available.
 
 **TLDR** Here is how you get started in FAQ style.
 
-### I have an ngram and need its probability.
+## I have an ngram and need its probability.
 
 In NGRAMS every ngram has an absolute total match count and a relative total match count. The former is the sum of all year-based absolute match counts. The latter is the absolute total match count divided by the absolute total match count of all ngrams of the same length — you can call this the ngram's probability.
 
@@ -64,7 +64,7 @@ In NGRAMS every ngram has an absolute total match count and a relative total mat
 
 2. You will get one (or none) matching ngram whose absolute total match count is the sum of all cases, i.e. `my awesome ngram`, `MY AWESOME NGRAM`, etc. The relative total match count is derived as described above. The ngram's text will be in case-folded format. The ngram is also called _abstract_ because was derived from other ngrams and has no 1:1 correspondence with an ngram in the raw dataset.
 
-### I have an ngram and need its frequencies by year.
+## I have an ngram and need its frequencies by year.
 
 Currently this requires two requests but we will support this use case directly some time in the future. See this [feature request](https://github.com/ngrams-dev/general/issues/2).
 
