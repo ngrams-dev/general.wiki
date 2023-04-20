@@ -38,6 +38,56 @@ At the moment, the following corpora are available.
 | Simplified Chinese | `chi_sim` |   205 M |
 | Hebrew             | `heb`     |   115 M |
 
+# Quickstart
+
+**TLDR** Here is how you get started in FAQ style.
+
+### I have an ngram and need its probability.
+
+In NGRAMS every ngram has an absolute total match count and a relative total match count. The former is the sum of all year-based absolute match counts. The latter is the absolute total match count divided by the absolute total match count of all ngrams of the same length — you can call this the ngram's probability.
+
+1. Send a [Search Request](#search-request).
+
+   ```
+   GET {base_url}/{corpus}/search?query=my+awesome+ngram
+   ```
+
+2. You will receive a list of matching ngrams because the search is not case-sensitive by default, i.e. the list contains `my awesome ngram`, `MY AWESOME NGRAM`, etc. You can add `&flags=cs` to make the search case-sensitive (only one or none match). Each ngram in the list has a `relTotalMatchCount` property.
+
+**I need one probability for all cases of this ngram.**
+
+1. Send a [Search Request](#search-request) with result set collapsing.
+
+   ```
+   GET {base_url}/{corpus}/search?query=my+awesome+ngram&flags=cr
+   ```
+
+2. You will get one (or none) matching ngram whose absolute total match count is the sum of all cases, i.e. `my awesome ngram`, `MY AWESOME NGRAM`, etc. The relative total match count is derived as described above. The ngram's text will be in case-folded format. The ngram is also called _abstract_ because was derived from other ngrams and has no 1:1 correspondence with an ngram in the raw dataset.
+
+### I have an ngram and need its frequencies by year.
+
+Currently this requires two requests but we will support this use case directly some time in the future. See this [feature request](https://github.com/ngrams-dev/general/issues/2).
+
+1. Send a [Search Request](#search-request).
+
+   ```
+   GET {base_url}/{corpus}/search?query=my+awesome+ngram
+   ```
+
+2. You will receive a list of matching ngrams because the search is not case-sensitive by default, i.e. the list contains `my awesome ngram`, `MY AWESOME NGRAM`, etc. You can add `&flags=cs` to make the search case-sensitive (only one or none match). Each ngram in the list has an `id` property.
+
+3. Send an [Ngram Request](#ngram-request) providing an ngram ID.
+
+   ```
+   GET {base_url}/{corpus}/{ngram_id}
+   ```
+
+4. You will get the [full ngram representation](#ngram) with year-based match counts.
+
+**I need the frequencies for all cases of this ngram.**
+
+This is not supported at the moment because this would mean to return year-based match counts of an _abstract_ ngram. See [NgramLite](#ngramlite) for details. You can compute these stats yourself by fetching all full ngrams for all IDs returned in step 2 above.
+
 # Search Request
 
 A search request allows you to send a single wildcard query and receive a set of matching ngrams. This is basically the same type of request issued when using the search interface on https://ngrams.dev. The returned ngrams are sorted by decreasing total match count. Large sets are sent in chunks making use of pagination.
