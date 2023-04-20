@@ -40,7 +40,7 @@ At the moment, the following corpora are available.
 
 # Quickstart
 
-**TLDR** Here is how you get started in FAQ style.
+**TLDR** Here is how to get started in FAQ style.
 
 ## I have an ngram and need its probability.
 
