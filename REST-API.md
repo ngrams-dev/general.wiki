@@ -251,12 +251,12 @@ The label of the corpus to search, see [corpora](#corpora).
 
 The HTTP status code tells whether a request was successful. Invalid request body data causes a request to fail entirely. If the processing of individual queries fails, the batch response will contain corresponding error information for these queries.
 
-| Code                         | Body                              | Description                             |
-| ---------------------------- | --------------------------------- | --------------------------------------- |
-| `200 OK`                     | [`BatchResponse`](#batchresponse) | The request was successful.             |
-| `400 Bad Request`            | [`ErrorResponse`](#errorresponse) | The request failed due to client error. |
-| `404 Not Found`              | no                                | The corpus is unknown.                  |
-| `500  Internal Server Error` | no                                | Try again later.                        |
+| Code                        | Body                              | Description                             |
+| --------------------------- | --------------------------------- | --------------------------------------- |
+| `200 OK`                    | [`BatchResponse`](#batchresponse) | The request was successful.             |
+| `400 Bad Request`           | [`ErrorResponse`](#errorresponse) | The request failed due to client error. |
+| `404 Not Found`             | no                                | The corpus is unknown.                  |
+| `500 Internal Server Error` | no                                | Try again later.                        |
 
 ## Example
 
