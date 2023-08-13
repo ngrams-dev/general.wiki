@@ -30,13 +30,8 @@ At the moment, the following corpora are available.
 | Name               | Label     | #Ngrams |
 | ------------------ | --------- | ------: |
 | English            | `eng`     |  23.6 B |
-| French             | `fre`     |   4.7 B |
 | German             | `ger`     |   4.5 B |
-| Spanish            | `spa`     |   2.4 B |
-| Italien            | `ita`     |   2.1 B |
 | Russian            | `rus`     |   1.5 B |
-| Simplified Chinese | `chi_sim` |   205 M |
-| Hebrew             | `heb`     |   115 M |
 
 # Quickstart
 
