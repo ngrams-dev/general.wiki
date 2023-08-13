@@ -1,23 +1,6 @@
 The dataset backing NGRAMS is the [Google Books Ngram Dataset v3](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) which is the largest publicly available source of ngram data. It contains word ngrams of length 1 to 5 extracted from books digitized by Google up to and including the year 2019. The dataset was released in February 2020.
 
-The table below gives an overview of the dataset's size.
-
-| Corpus                          | Raw Data (compressed) |
-| :------------------------------ | --------------------: |
-| English                         |              13.5 TiB |
-| American English :construction: |               8.2 TiB |
-| British English :construction:  |               3.2 TiB |
-| French                          |               3.2 TiB |
-| German                          |               2.9 TiB |
-| Spanish                         |               1.6 TiB |
-| Italian                         |               1.4 TiB |
-| Russian                         |               831 GiB |
-| Hebrew                          |                92 GiB |
-| Chinese (simplified)            |                78 GiB |
-
-For comparison, the [dump of the English Wikipedia](https://dumps.wikimedia.org/enwiki/20230401/) is around 20 GiB in size.
-
-:construction: Not indexed at the moment.
+At the moment NGRAMS indexes the `English`, `German`, and `Russian` corpora. [Contact us](mailto:contact@ngrams.dev) if you need support for other languages.
 
 # Data Model
 
@@ -153,10 +136,5 @@ The following table gives and overview of the number of ngrams that have been in
 | Corpus                  | #1grams | #2grams | #3grams | #4grams | #5grams |      total |
 | :---------------------- | ------: | ------: |-------: | ------: | ------: | ---------: |
 | English                 |  76.9 M |   1.6 B |  11.8 B |   5.1 B |   5.0 B | **23.6 B** |
-| French                  |  22.3 M | 373.6 M |   2.5 B |   1.0 B | 915.4 M |  **4.8 B** |
 | German                  |  38.8 M | 686.9 M |   2.8 B | 699.1 M | 409.2 M |  **4.7 B** |
-| Spanish                 |  14.1 M | 263.1 M |   1.5 B | 462.7 M | 332.9 M |  **2.5 B** |
-| Italian                 |  12.4 M | 267.4 M |   1.4 B | 353.0 M | 206.4 M |  **2.2 B** |
 | Russian                 |  12.8 M | 313.0 M | 973.9 M | 181.0 M |  97.5 M |  **1.6 B** |
-| Chinese<br>(simplified) |   0.5 M |  25.6 M | 136.7 M |  31.0 M |  17.2 M |  **211 M** |
-| Hebrew                  |   2.8 M |  43.8 M |  66.4 M |   7.6 M |   3.5 M |  **124 M** |
