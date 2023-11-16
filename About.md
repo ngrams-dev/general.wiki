@@ -1,5 +1,3 @@
-![Martin Trenkmann](https://ngrams.dev/images/mtrenkmann.png)
-
 ### Hi there! :wave:
 
 My name is Martin and I am the author of NGRAMS.
