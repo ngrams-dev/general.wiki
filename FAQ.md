@@ -16,7 +16,7 @@ Yes, NGRAMS is free of charge for both commercial and non-commercial purposes.
 
 **Is NGRAMS open-source?**
 
-No, but we appreciate community feeback and feature requests to improve the service.
+No, but we appreciate community feedback and feature requests to improve the service.
 
 **Is NGRAMS stable?**
 
