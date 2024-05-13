@@ -345,11 +345,11 @@ An ngram ID as returned from a search or batch request. Note that the ID of an [
 
 The HTTP status code tells whether a request was successful. A code other than 200 is considered failure.
 
-| Code                        | Body           | Description                  |
-| --------------------------- | -------------- | ---------------------------- |
-| `200 OK`                    | [Ngram](ngram) | The request was successful.  |
-| `404 Not Found`             | no             | The corpus or ID is unknown. |
-| `500 Internal Server Error` | no             | Try again later.             |
+| Code                        | Body            | Description                  |
+| --------------------------- | --------------- | ---------------------------- |
+| `200 OK`                    | [Ngram](#ngram) | The request was successful.  |
+| `404 Not Found`             | no              | The corpus or ID is unknown. |
+| `500 Internal Server Error` | no              | Try again later.             |
 
 ## Example
 
