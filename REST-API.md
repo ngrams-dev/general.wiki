@@ -433,7 +433,7 @@ The HTTP status code tells whether a request was successful. A code other than 2
 
 | Code                        | Body                         | Description                 |
 | --------------------------- | ---------------------------- | --------------------------- |
-| `200 OK`                    | [`CorpusInfo`](#corpus-info) | The request was successful. |
+| `200 OK`                    | [`CorpusInfo`](#corpusinfo) | The request was successful. |
 | `404 Not Found`             | no                           | The corpus is unknown.      |
 | `500 Internal Server Error` | no                           | Try again later.            |
 
