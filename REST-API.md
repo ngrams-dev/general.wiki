@@ -693,13 +693,13 @@ Indicates whether the ngram is abstract as a result of applying a filter operati
 
 **`absTotalMatchCount`** `number`
 
-The ngram's absolute total match count. See [Data Model](data-model#ngramlite) for details.
+The ngram's absolute total match count. See [Data Model](data-model) for details.
 
 <div style="border-top:1px solid #eee"><br></div>
 
 **`relTotalMatchCount`** `number`
 
-The ngram's relative total match count. See [Data Model](data-model#ngramlite) for details.
+The ngram's relative total match count. See [Data Model](data-model) for details.
 
 <div style="border-top:1px solid #eee"><br></div>
 
@@ -715,19 +715,19 @@ A representation of an ngram's match count relating to a single year.
 
 **`year`** `number`
 
-The year the data belongs to. See [Data Model](data-model#ngramstat) for details.
+The year the data belongs to. See [Data Model](data-model) for details.
 
 <div style="border-top:1px solid #eee"><br></div>
 
 **`absMatchCount`** `number`
 
-The ngram's absolute match count. See [Data Model](data-model#ngram) for details.
+The ngram's absolute match count. See [Data Model](data-model) for details.
 
 <div style="border-top:1px solid #eee"><br></div>
 
 **`relMatchCount`** `number`
 
-The ngram's relative match count. See [Data Model](data-model#ngram) for details.
+The ngram's relative match count. See [Data Model](data-model) for details.
 
 ## NgramToken
 
