@@ -718,7 +718,7 @@ The ngram's absolute match count. See [Data Model](data-model) for details.
 
 **`relMatchCount`** `number`
 
-The ngram's relative match count. See [Data Model](data-model) for details.
+The ngram's relative match count. See [Data Model](ngram-dataset#data-model) for details.
 
 ## NgramToken
 
