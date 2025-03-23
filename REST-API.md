@@ -431,11 +431,11 @@ The label of the corpus to search, see [corpora](#corpora).
 
 The HTTP status code tells whether a request was successful. A code other than 200 is considered failure.
 
-| Code                        | Body                         | Description                 |
-| --------------------------- | ---------------------------- | --------------------------- |
+| Code                        | Body                        | Description                 |
+| --------------------------- | --------------------------- | --------------------------- |
 | `200 OK`                    | [`CorpusInfo`](#corpusinfo) | The request was successful. |
-| `404 Not Found`             | no                           | The corpus is unknown.      |
-| `500 Internal Server Error` | no                           | Try again later.            |
+| `404 Not Found`             | no                          | The corpus is unknown.      |
+| `500 Internal Server Error` | no                          | Try again later.            |
 
 ## Example
 
@@ -454,15 +454,6 @@ curl https://api.ngrams.dev/eng/info
   "name": "English",
   "label": "eng",
   "stats": [
-    {
-      "numNgrams": 23568635820,
-      "minYear": 1470,
-      "maxYear": 2019,
-      "minMatchCount": 1,
-      "maxMatchCount": 1922716631,
-      "minTotalMatchCount": 40,
-      "maxTotalMatchCount": 115513165249
-    },
     {
       "numNgrams": 76862879,
       "minYear": 1470,
@@ -567,7 +558,7 @@ The label of the corpus — something like "eng", see [corpora](#corpora).
 
 **`stats`** `CorpusStat[6]`
 
-An array of [`CorpusStat`](#corpusstat) objects sorted by ngram length. `stats[0]` refers to all ngrams in the corpus, `stats[1]` refers to the subset of unigrams, `stats[2]` refers to the subset of bigrams, etc.
+An array of [`CorpusStat`](#corpusstat) objects sorted by ngram length. `stats[0]` refers to the subset of 1-grams, `stats[1]` refers to the subset of 2-grams, and so on.
 
 ## CorpusStat
 
