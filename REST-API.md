@@ -164,8 +164,8 @@ curl -G https://api.ngrams.dev/eng/search \
 // 2 instead of 3 ngrams due to post-retrieval case-sensitive filtering.
 {
   "queryTokens": [
-    { "text": "hello", "type": "TERM" },
-    { "text": "*", "type": "STAR" }
+    { "text": "hello", "kind": "TERM" },
+    { "text": "*", "kind": "STAR" }
   ],
   "ngrams": [
     {
@@ -173,8 +173,8 @@ curl -G https://api.ngrams.dev/eng/search \
       "absTotalMatchCount": 608657,
       "relTotalMatchCount": 2.899120077549673e-7,
       "tokens": [
-        { "text": "hello", "type": "TERM" },
-        { "text": ",", "type": "TERM", "inserted": true }
+        { "text": "hello", "kind": "TERM" },
+        { "text": ",", "kind": "TERM", "inserted": true }
       ]
     },
     {
@@ -182,8 +182,8 @@ curl -G https://api.ngrams.dev/eng/search \
       "absTotalMatchCount": 598094,
       "relTotalMatchCount": 2.848807002403643e-7,
       "tokens": [
-        { "text": "hello", "type": "TERM" },
-        { "text": ".", "type": "TERM", "inserted": true }
+        { "text": "hello", "kind": "TERM" },
+        { "text": ".", "kind": "TERM", "inserted": true }
       ]
     }
   ],
@@ -285,9 +285,9 @@ curl https://api.ngrams.dev/eng/batch \
   "results": [
     {
       "queryTokens": [
-        { "text": "The", "type": "TERM" },
-        { "text": "quick", "type": "TERM" },
-        { "text": "brown", "type": "TERM" }
+        { "text": "The", "kind": "TERM" },
+        { "text": "quick", "kind": "TERM" },
+        { "text": "brown", "kind": "TERM" }
       ],
       "ngrams": [
         {
@@ -295,9 +295,9 @@ curl https://api.ngrams.dev/eng/batch \
           "absTotalMatchCount": 18248,
           "relTotalMatchCount": 9.13534806330214e-9,
           "tokens": [
-            { "text": "The", "type": "TERM" },
-            { "text": "quick", "type": "TERM" },
-            { "text": "brown", "type": "TERM" }
+            { "text": "The", "kind": "TERM" },
+            { "text": "quick", "kind": "TERM" },
+            { "text": "brown", "kind": "TERM" }
           ]
         }
       ]
@@ -305,12 +305,12 @@ curl https://api.ngrams.dev/eng/batch \
     {
       "error": { "code": "INVALID_QUERY.TOO_MANY_TOKENS" },
       "queryTokens": [
-        { "text": "fox", "type": "TERM" },
-        { "text": "jumps", "type": "TERM" },
-        { "text": "over", "type": "TERM" },
-        { "text": "the", "type": "TERM" },
-        { "text": "lazy", "type": "TERM" },
-        { "text": "dog", "type": "TERM" }
+        { "text": "fox", "kind": "TERM" },
+        { "text": "jumps", "kind": "TERM" },
+        { "text": "over", "kind": "TERM" },
+        { "text": "the", "kind": "TERM" },
+        { "text": "lazy", "kind": "TERM" },
+        { "text": "dog", "kind": "TERM" }
       ]
     }
   ]
@@ -369,8 +369,8 @@ curl https://api.ngrams.dev/eng/92c668bc012dc3e387ff0c7e791528db
   "absTotalMatchCount": 118987,
   "relTotalMatchCount": 5.6675204699428895e-8,
   "tokens": [
-    { "text": "Hello", "type": "TERM" },
-    { "text": "World", "type": "TERM" }
+    { "text": "Hello", "kind": "TERM" },
+    { "text": "World", "kind": "TERM" }
   ],
   "stats": [
     {
@@ -556,7 +556,7 @@ The label of the corpus — something like "eng", see [corpora](#corpora).
 
 <div style="border-top:1px solid #eee"><br></div>
 
-**`stats`** `CorpusStat[6]`
+**`stats`** `CorpusStat[5]`
 
 An array of [`CorpusStat`](#corpusstat) objects sorted by ngram length. `stats[0]` refers to the subset of 1-grams, `stats[1]` refers to the subset of 2-grams, and so on.
 
@@ -678,7 +678,7 @@ An ID that identifies an ngram uniquely within a corpus. The ID can be used to f
 
 **`abstract`** `boolean` _`optional`_
 
-Indicates whether the ngram is abstract as a result of applying a filter operation, e.g. result set collapsing. An abstract ngram does not represent an existing ngram from the dataset and hence has no associated year-based match count information. Its ID is nevertheless unique within a corpus. The property is only present if true — absense means false.
+Indicates whether the ngram is abstract as a result of applying a filter operation, e.g. result set collapsing. An abstract ngram does not represent an existing ngram from the dataset and hence has no associated year-based match count information. Its ID is nevertheless unique within a corpus. The property is only present if true — absence means false.
 
 <div style="border-top:1px solid #eee"><br></div>
 
@@ -732,23 +732,23 @@ The token's text in UTF-8 encoding. For tokens that have a part-of-speech suffix
 
 <div style="border-top:1px solid #eee"><br></div>
 
-**`type`** [`NgramTokenType`](#ngramtokentype)
+**`kind`** [`NgramTokenKind`](#ngramtokenkind)
 
-The token's type allows to distinguish programmatically between text-like tokens, part-of-speech (POS) tagged tokens, and sentence boundary tags. It can be used to append the original POS tag suffix to the text string or for syntax highlighting when displayed.
+The token's kind allows to distinguish programmatically between text-like tokens, part-of-speech (POS) tagged tokens, and sentence boundary tags. It can be used to append the original POS tag suffix to the text string or for syntax highlighting when displayed.
 
 <div style="border-top:1px solid #eee"><br></div>
 
 **`inserted`** `boolean` _`optional`_
 
-Indicates whether the token was inserted as a result of applying a `*`, `**`, or `*_ADJ` and friends wildcard. The property is only present if true — absense means false.
+Indicates whether the token was inserted as a result of applying a `*`, `**`, or `*_ADJ` and friends wildcard. The property is only present if true — absence means false.
 
 <div style="border-top:1px solid #eee"><br></div>
 
 **`completed`** `boolean` _`optional`_
 
-Indicates whether the token was completed as a result of applying the `~` operator. The property is only present if true, absense means false.
+Indicates whether the token was completed as a result of applying the `~` operator. The property is only present if true, absence means false.
 
-## NgramTokenType
+## NgramTokenKind
 
 An enum that describes the type of an ngram token. Values are string constants.
 
@@ -780,11 +780,11 @@ The token's text in UTF-8 encoding.
 
 <div style="border-top:1px solid #eee"><br></div>
 
-**`type`** [`QueryTokenType`](#querytokentype)
+**`kind`** [`QueryTokenKind`](#querytokenkind)
 
-The token's type tells if the token has been recognized as text-like token or some query operator.
+The token's kind tells if the token has been recognized as text-like token or some query operator.
 
-## QueryTokenType
+## QueryTokenKind
 
 An enum that describes the type of a query token. Values are string constants.
 
