@@ -20,7 +20,8 @@
 - [Search Request](REST-API#search-request)
 - [Batch Request](REST-API#batch-request)
 - [Ngram Request](REST-API#ngram-request)
-- [Corpus Info Request](REST-API#corpus-info-request)
+- [CorpusInfo Request](REST-API#corpusinfo-request)
+- [TotalCounts Request](REST-API#totalcounts-request)
 - [Types](REST-API#types)
 
 ### [Terms](Terms)
