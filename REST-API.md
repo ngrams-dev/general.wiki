@@ -836,3 +836,32 @@ An opaque token to be used in a follow-up request to fetch the next chunk of the
 **`nextPageLink`** `string` _`optional`_
 
 An absolute URL to issue a follow-up request. See [pagination](#pagination) for details.
+
+## TotalCounts
+
+Represents a lookup table for ngram total match counts by ngram length and year.
+
+The table covers the full range from ngram length 1 to 5 combined with first year to last year of ngram occurrence. For combinations where no total match count is available the value is zero.
+
+### Properties
+
+**`minYear`** `int32`
+
+The first year of ngram occurrence.
+
+<div style="border-top:1px solid #eee"><br></div>
+
+**`maxYear`** `int32`
+
+The last year of ngram occurrence.
+
+<div style="border-top:1px solid #eee"><br></div>
+
+**`matchCounts`** `int64[][]`
+
+A matrix of ngram total match counts.
+
+- The first subscript in the range `[0, 4]` denotes the ngram length, with 1-gram counts at index 0, 2-gram counts at index 1, and so on.
+- The second subscript in the range `[0, (maxYear - minYear)]` denotes the year, with `minYear` at index 0, `minYear + 1` at index 1, and so on.
+            
+Example: The total match count of 3-grams for the year 2000 in the English corpus is `matchCounts[2][530]` because `minYear = 1470` and `2000 - minYear = 530`.
