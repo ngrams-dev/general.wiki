@@ -411,7 +411,7 @@ curl https://api.ngrams.dev/eng/92c668bc012dc3e387ff0c7e791528db
 
 </details>
 
-# Corpus Info Request
+# CorpusInfo Request
 
 A corpus info request allows you get static information about a corpus.
 
@@ -499,6 +499,60 @@ curl https://api.ngrams.dev/eng/info
       "minTotalMatchCount": 40,
       "maxTotalMatchCount": 226361873
     }
+  ]
+}
+```
+
+</details>
+
+# TotalCounts Request
+
+Get the sum of ngram occurrences by ngram length and year. This data is useful for computing the relative frequencies of ngrams.
+
+## Endpoint
+
+```
+GET /{corpus}/total_counts
+```
+
+## Path Parameters
+
+**`corpus`** `string`
+
+The label of the corpus to search, see [corpora](#corpora).
+
+## Response
+
+The HTTP status code tells whether a request was successful. A code other than 200 is considered failure.
+
+| Code                        | Body                          | Description                 |
+| --------------------------- | ----------------------------- | --------------------------- |
+| `200 OK`                    | [`TotalCounts`](#totalcounts) | The request was successful. |
+| `404 Not Found`             | no                            | The corpus is unknown.      |
+| `500 Internal Server Error` | no                            | Try again later.            |
+
+## Example
+
+```sh
+curl https://api.ngrams.dev/eng/total_counts
+```
+
+`200 OK`
+
+<details>
+<summary>Response Body</summary>
+
+```json
+// TotalCounts object
+{
+  "minYear": 1470,
+  "maxYear": 2019,
+  "matchCounts": [
+    [ 984, "…", 22826152232 ],
+    [ 1019, "…", 24012975299 ],
+    [ 984, "…", 22826152232 ],
+    [ 949, "…", 21639329784 ],
+    [ 914, "…", 20458636150 ]
   ]
 }
 ```
