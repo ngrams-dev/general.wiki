@@ -5,8 +5,8 @@ There are endpoints which enable the following types of requests:
 - [Search Request](#search-request) — Send a wildcard query and receive matching ngrams.
 - [Batch Request](#batch-request) — Send multiple raw queries at once and receive matching ngrams.
 - [Ngram Request](#ngram-request) — Send an ngram id and receive year-based match count information.
-- [CorpusInfo request](#corpusinfo-request) — Get static information about a corpus.
-- [TotalCounts request](#totalcounts-request) — Get total match counts by ngram length and year.
+- [CorpusInfo Request](#corpusinfo-request) — Get static information about a corpus.
+- [TotalCounts Request](#totalcounts-request) — Get total match counts by ngram length and year.
 
 > The REST API is currently in beta status — expect things to change.
 
