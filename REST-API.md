@@ -2,10 +2,11 @@ NGRAMS has been built following API-first principles. The goal is to make the ac
 
 There are endpoints which enable the following types of requests:
 
-- Send a wildcard query and receive matching ngrams using a [search request](#search-request).
-- Send multiple raw queries at once and receive matching ngrams using a [batch request](#batch-request).
-- Send an ngram id and receive year-based match count information for that ngram.
-- Get static information about available corpora.
+- [Search Request](#search-request) — Send a wildcard query and receive matching ngrams.
+- [Batch Request](#batch-request) — Send multiple raw queries at once and receive matching ngrams.
+- [Ngram Request](#ngram-request) — Send an ngram id and receive year-based match count information.
+- [CorpusInfo request](#corpusinfo-request) — Get static information about a corpus.
+- [TotalCounts request](#totalcounts-request) — Get total match counts by ngram length and year.
 
 > The REST API is currently in beta status — expect things to change.
 
