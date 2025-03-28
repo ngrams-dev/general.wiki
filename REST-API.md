@@ -25,7 +25,7 @@ https://api.ngrams.dev
 
 ## Rate Limits
 
-We do not apply any rate limiting at the moment. You can send as many requests as you want, as fast as you can. We will adjust this policy if necessary.
+We do not apply any rate limiting at the moment. You can send as many requests as you want. We will adjust this policy if necessary.
 
 We will block clients based on IP address if we detect abnormal usage, e.g. repeatedly trying to request undocumented endpoints.
 
