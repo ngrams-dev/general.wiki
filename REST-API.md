@@ -1,4 +1,5 @@
-NGRAMS has been built following API-first principles. The goal is to make the accessibility of ngram data as easy as possible. The API sends and receives data in UTF-8 encoded JSON format.
+NGRAMS has been built following API-first principles. The goal is to make the accessibility of ngram data as easy as
+possible. The API sends and receives data in UTF-8 encoded JSON format.
 
 There are endpoints which enable the following types of requests:
 
@@ -10,7 +11,8 @@ There are endpoints which enable the following types of requests:
 
 > The REST API is currently in beta status — expect things to change.
 
-> By using the API, you agree to our [Terms of Service](terms). In short, they read: NGRAMS can be used free of charge, for both commercial and non-commercial purposes. Use requires attribution.
+> By using the API, you agree to our [Terms of Service](terms). In short, they read: NGRAMS can be used free of charge,
+> for both commercial and non-commercial purposes. Use requires attribution.
 
 ## Base URL
 
@@ -25,19 +27,21 @@ https://api.ngrams.dev
 
 ## Rate Limits
 
-We do not apply any rate limiting at the moment. You can send as many requests as you want. We will adjust this policy if necessary.
+We do not apply any rate limiting at the moment. You can send as many requests as you want. We will adjust this policy
+if necessary.
 
-We will block clients based on IP address if we detect abnormal usage, e.g. repeatedly trying to request undocumented endpoints.
+We will block clients based on IP address if we detect abnormal usage, e.g. repeatedly trying to request undocumented
+endpoints.
 
 ## Corpora
 
 At the moment, the following corpora are available.
 
-| Name               | Label     | #Ngrams |
-| ------------------ | --------- | ------: |
-| English            | `eng`     |  23.6 B |
-| German             | `ger`     |   4.5 B |
-| Russian            | `rus`     |   1.5 B |
+| Name    | Label | #Ngrams |
+|---------|-------|--------:|
+| English | `eng` |  23.6 B |
+| German  | `ger` |   4.5 B |
+| Russian | `rus` |   1.5 B |
 
 # Quickstart
 
@@ -45,7 +49,9 @@ At the moment, the following corpora are available.
 
 ## I have an ngram and need its probability.
 
-In NGRAMS every ngram has an absolute total match count and a relative total match count. The former is the sum of all year-based absolute match counts. The latter is the absolute total match count divided by the absolute total match count of all ngrams of the same length — you can call this the ngram's probability.
+In NGRAMS every ngram has an absolute total match count and a relative total match count. The former is the sum of all
+year-based absolute match counts. The latter is the absolute total match count divided by the absolute total match count
+of all ngrams of the same length — you can call this the ngram's probability.
 
 1. Send a [Search Request](#search-request).
 
@@ -53,7 +59,9 @@ In NGRAMS every ngram has an absolute total match count and a relative total mat
    GET {base_url}/{corpus}/search?query=my+awesome+ngram
    ```
 
-2. You will receive a list of matching ngrams because the search is not case-sensitive by default, i.e. the list contains `my awesome ngram`, `MY AWESOME NGRAM`, etc. You can add `&flags=cs` to make the search case-sensitive (only one or none match). Each ngram in the list has a `relTotalMatchCount` property.
+2. You will receive a list of matching ngrams because the search is not case-sensitive by default, i.e. the list
+   contains `my awesome ngram`, `MY AWESOME NGRAM`, etc. You can add `&flags=cs` to make the search case-sensitive (only
+   one or none match). Each ngram in the list has a `relTotalMatchCount` property.
 
 **I need one probability for all cases of this ngram.**
 
@@ -63,11 +71,15 @@ In NGRAMS every ngram has an absolute total match count and a relative total mat
    GET {base_url}/{corpus}/search?query=my+awesome+ngram&flags=cr
    ```
 
-2. You will get one (or none) matching ngram whose absolute total match count is the sum of all cases, i.e. `my awesome ngram`, `MY AWESOME NGRAM`, etc. The relative total match count is derived as described above. The ngram's text will be in case-folded format. The ngram is also called _abstract_ because was derived from other ngrams and has no 1:1 correspondence with an ngram in the raw dataset.
+2. You will get one (or none) matching ngram whose absolute total match count is the sum of all cases, i.e.
+   `my awesome ngram`, `MY AWESOME NGRAM`, etc. The relative total match count is derived as described above. The
+   ngram's text will be in case-folded format. The ngram is also called _abstract_ because was derived from other ngrams
+   and has no 1:1 correspondence with an ngram in the raw dataset.
 
 ## I have an ngram and need its frequencies by year.
 
-This requires two requests but we will support this use case directly some time in the future. See this [feature request](https://github.com/ngrams-dev/general/issues/2).
+This requires two requests but we will support this use case directly some time in the future. See
+this [feature request](https://github.com/ngrams-dev/general/issues/2).
 
 1. Send a [Search Request](#search-request).
 
@@ -75,7 +87,9 @@ This requires two requests but we will support this use case directly some time 
    GET {base_url}/{corpus}/search?query=my+awesome+ngram
    ```
 
-2. You will receive a list of matching ngrams because the search is not case-sensitive by default, i.e. the list contains `my awesome ngram`, `MY AWESOME NGRAM`, etc. You can add `&flags=cs` to make the search case-sensitive (only one or none match). Each ngram in the list has an `id` property.
+2. You will receive a list of matching ngrams because the search is not case-sensitive by default, i.e. the list
+   contains `my awesome ngram`, `MY AWESOME NGRAM`, etc. You can add `&flags=cs` to make the search case-sensitive (only
+   one or none match). Each ngram in the list has an `id` property.
 
 3. Send an [Ngram Request](#ngram-request) providing an ngram ID.
 
@@ -87,11 +101,15 @@ This requires two requests but we will support this use case directly some time 
 
 **I need the frequencies for all cases of this ngram.**
 
-This is not supported at the moment because this would mean to return year-based match counts of an _abstract_ ngram. See [NgramLite](#ngramlite) for details. You can compute these stats yourself by fetching all full ngrams for all IDs returned in step 2 above.
+This is not supported at the moment because this would mean to return year-based match counts of an _abstract_ ngram.
+See [NgramLite](#ngramlite) for details. You can compute these stats yourself by fetching all full ngrams for all IDs
+returned in step 2 above.
 
 # Search Request
 
-A search request allows you to send a single wildcard query and receive a set of matching ngrams. This is basically the same type of request issued when using the search interface on https://ngrams.dev. The returned ngrams are sorted by decreasing total match count. Large sets are sent in chunks making use of pagination.
+A search request allows you to send a single wildcard query and receive a set of matching ngrams. This is basically the
+same type of request issued when using the search interface on https://ngrams.dev. The returned ngrams are sorted by
+decreasing total match count. Large sets are sent in chunks making use of pagination.
 
 ## Endpoint
 
@@ -119,8 +137,11 @@ Enable search flags by adding the respective character sequence to the string.
 
 - `cs` — Search is **case-sensitive**.
 - `cr` — **Collapse** the **result set** by case-folding and then merging equal ngrams.
-- `ep` — **Exclude** ngrams from the result set where wildcards matched **punctuation marks** as of [Unicode category P](http://www.unicode.org/reports/tr44/#General_Category_Values), see also [here](https://www.compart.com/en/unicode/category).
-- `es` — **Exclude** ngrams from the result set where wildcards matched **sentence boundary tags**, namely \_START\_ and \_END\_.
+- `ep` — **Exclude** ngrams from the result set where wildcards matched **punctuation marks** as
+  of [Unicode category P](http://www.unicode.org/reports/tr44/#General_Category_Values), see
+  also [here](https://www.compart.com/en/unicode/category).
+- `es` — **Exclude** ngrams from the result set where wildcards matched **sentence boundary tags**, namely \_START\_ and
+  \_END\_.
 - `ri` — **Raw** query: Do not **interpret** query operators. No need for escape sequences.
 - `rt` — **Raw** query: Do not **tokenize** query terms. Split only on ASCII whitespace.
 - `rn` — **Raw** query: Do not **normalize** query string characters.
@@ -130,24 +151,27 @@ Enable search flags by adding the respective character sequence to the string.
 
 **`limit`** `number` _`optional`_ _`default: 100`_ _`max: 100`_
 
-The maximum number of ngrams to return. The limit is applied before ngram filtering takes place, which means that the actual size of the result set could be smaller if any of the flags `cs`, `cr`, `ep`, or `es` is used.
+The maximum number of ngrams to return. The limit is applied before ngram filtering takes place, which means that the
+actual size of the result set could be smaller if any of the flags `cs`, `cr`, `ep`, or `es` is used.
 
 <div style="border-top:1px solid #eee"><br></div>
 
 **`start`** `string` _`optional`_
 
-An opaque token to fetch the next chunk of a result set (pagination). A start token is included in a successful search result if there are possibly more matching ngrams.
+An opaque token to fetch the next chunk of a result set (pagination). A start token is included in a successful search
+result if there are possibly more matching ngrams.
 
 ## Response
 
-The HTTP status code tells whether a request was successful. A code other than 200 is considered failure. The response to a 400 bad request contains body data with error details.
+The HTTP status code tells whether a request was successful. A code other than 200 is considered failure. The response
+to a 400 bad request contains body data with error details.
 
-| Code                        | Body                                | Description                             |
-| --------------------------- | ----------------------------------- | --------------------------------------- |
-| `200 OK`                    | [`SearchResponse`](#searchresponse) | The request was successful.             |
-| `400 Bad Request`           | [`ErrorResponse`](#errorresponse)   | The request failed due to client error. |
-| `404 Not Found`             | no                                  | The corpus is unknown.                  |
-| `500 Internal Server Error` | no                                  | Try again later.                        |
+| Code                        | Body                            | Description                             |
+|-----------------------------|---------------------------------|-----------------------------------------|
+| `200 OK`                    | [`SearchResult`](#searchresult) | The request was successful.             |
+| `400 Bad Request`           | [`ErrorResult`](#errorresult)   | The request failed due to client error. |
+| `404 Not Found`             | no                              | The corpus is unknown.                  |
+| `500 Internal Server Error` | no                              | Try again later.                        |
 
 ## Examples
 
@@ -165,13 +189,19 @@ curl -G https://api.ngrams.dev/eng/search \
 <details>
 <summary>Response Body</summary>
 
-```json
-// SearchResponse object,
+```json5
+// SearchResult object,
 // 2 instead of 3 ngrams due to post-retrieval case-sensitive filtering.
 {
   "queryTokens": [
-    { "text": "hello", "kind": "TERM" },
-    { "text": "*", "kind": "STAR" }
+    {
+      "text": "hello",
+      "kind": "TERM"
+    },
+    {
+      "text": "*",
+      "kind": "STAR"
+    }
   ],
   "ngrams": [
     {
@@ -179,8 +209,15 @@ curl -G https://api.ngrams.dev/eng/search \
       "absTotalMatchCount": 608657,
       "relTotalMatchCount": 2.899120077549673e-7,
       "tokens": [
-        { "text": "hello", "kind": "TERM" },
-        { "text": ",", "kind": "TERM", "inserted": true }
+        {
+          "text": "hello",
+          "kind": "TERM"
+        },
+        {
+          "text": ",",
+          "kind": "TERM",
+          "inserted": true
+        }
       ]
     },
     {
@@ -188,8 +225,15 @@ curl -G https://api.ngrams.dev/eng/search \
       "absTotalMatchCount": 598094,
       "relTotalMatchCount": 2.848807002403643e-7,
       "tokens": [
-        { "text": "hello", "kind": "TERM" },
-        { "text": ".", "kind": "TERM", "inserted": true }
+        {
+          "text": "hello",
+          "kind": "TERM"
+        },
+        {
+          "text": ".",
+          "kind": "TERM",
+          "inserted": true
+        }
       ]
     }
   ],
@@ -211,26 +255,38 @@ curl https://api.ngrams.dev/eng/search
 <details>
 <summary>Response Body</summary>
 
-```json
-// ErrorResponse object
-{ "error": { "code": "MISSING_PARAMETER.QUERY" } }
+```json5
+// ErrorResult object
+{
+  "error": {
+    "code": "MISSING_PARAMETER.QUERY"
+  }
+}
 ```
 
 </details>
 
 ## Pagination
 
-Wildcard queries can generate result sets that contain thousands of ngrams. The API sends these big result sets in chunks called pages. The start of a page is controlled by the `start` parameter. The size of a page is controlled by the `limit` parameter.
+Wildcard queries can generate result sets that contain thousands of ngrams. The API sends these big result sets in
+chunks called pages. The start of a page is controlled by the `start` parameter. The size of a page is controlled by the
+`limit` parameter.
 
-Every search request that contains a partial result, i.e. a page, has a so called page token in its response. This page token can be used in a follow-up request — as the value of the `start` parameter — to fetch the next page.
+Every search request that contains a partial result, i.e. a page, has a so called page token in its response. This page
+token can be used in a follow-up request — as the value of the `start` parameter — to fetch the next page.
 
 If a response has no page token, you have reached the end of the result set.
 
 # Batch Request
 
-A batch request allows you to send up to 100 raw queries at once, which saves a lot of HTTP round trip time compared to single search requests. Queries in a batch request implicitly have the `ri` flag set, which means there is no interpretation of query operators. This type of request is most appropriate in situations where the existence or frequency of multiple ngrams needs to be checked quickly.
+A batch request allows you to send up to 100 raw queries at once, which saves a lot of HTTP round trip time compared to
+single search requests. Queries in a batch request implicitly have the `ri` flag set, which means there is no
+interpretation of query operators. This type of request is most appropriate in situations where the existence or
+frequency of multiple ngrams needs to be checked quickly.
 
-Batch requests have no means of pagination, because the list of matching ngrams per query is rather short as it only reflects variants in casing. If, in addition, the `cs` or `cr` flag is enabled, there is only one or none ngram to return per query.
+Batch requests have no means of pagination, because the list of matching ngrams per query is rather short as it only
+reflects variants in casing. If, in addition, the `cs` or `cr` flag is enabled, there is only one or none ngram to
+return per query.
 
 ## Endpoint
 
@@ -250,12 +306,14 @@ The label of the corpus to search, see [corpora](#corpora).
 
 ### Response
 
-The HTTP status code tells whether a request was successful. Invalid request body data causes a request to fail entirely. If the processing of individual queries fails, the batch response will contain corresponding error information for these queries.
+The HTTP status code tells whether a request was successful. Invalid request body data causes a request to fail
+entirely. If the processing of individual queries fails, the batch response will contain corresponding error information
+for these queries.
 
 | Code                        | Body                              | Description                             |
-| --------------------------- | --------------------------------- | --------------------------------------- |
+|-----------------------------|-----------------------------------|-----------------------------------------|
 | `200 OK`                    | [`BatchResponse`](#batchresponse) | The request was successful.             |
-| `400 Bad Request`           | [`ErrorResponse`](#errorresponse) | The request failed due to client error. |
+| `400 Bad Request`           | [`ErrorResult`](#errorresult)     | The request failed due to client error. |
 | `404 Not Found`             | no                                | The corpus is unknown.                  |
 | `500 Internal Server Error` | no                                | Try again later.                        |
 
@@ -270,11 +328,14 @@ curl https://api.ngrams.dev/eng/batch \
 <details>
 <summary><code>path/to/batch.json</code></summary>
 
-```json
+```json5
 // BatchRequest object
 {
   "flags": "cs",
-  "queries": ["The quick brown", "fox jumps over the lazy dog"]
+  "queries": [
+    "The quick brown",
+    "fox jumps over the lazy dog"
+  ]
 }
 ```
 
@@ -285,15 +346,24 @@ curl https://api.ngrams.dev/eng/batch \
 <details>
 <summary>Response Body</summary>
 
-```json
+```json5
 // BatchResponse object
 {
   "results": [
     {
       "queryTokens": [
-        { "text": "The", "kind": "TERM" },
-        { "text": "quick", "kind": "TERM" },
-        { "text": "brown", "kind": "TERM" }
+        {
+          "text": "The",
+          "kind": "TERM"
+        },
+        {
+          "text": "quick",
+          "kind": "TERM"
+        },
+        {
+          "text": "brown",
+          "kind": "TERM"
+        }
       ],
       "ngrams": [
         {
@@ -301,22 +371,51 @@ curl https://api.ngrams.dev/eng/batch \
           "absTotalMatchCount": 18248,
           "relTotalMatchCount": 9.13534806330214e-9,
           "tokens": [
-            { "text": "The", "kind": "TERM" },
-            { "text": "quick", "kind": "TERM" },
-            { "text": "brown", "kind": "TERM" }
+            {
+              "text": "The",
+              "kind": "TERM"
+            },
+            {
+              "text": "quick",
+              "kind": "TERM"
+            },
+            {
+              "text": "brown",
+              "kind": "TERM"
+            }
           ]
         }
       ]
     },
     {
-      "error": { "code": "INVALID_QUERY.TOO_MANY_TOKENS" },
+      "error": {
+        "code": "INVALID_QUERY.TOO_MANY_TOKENS"
+      },
       "queryTokens": [
-        { "text": "fox", "kind": "TERM" },
-        { "text": "jumps", "kind": "TERM" },
-        { "text": "over", "kind": "TERM" },
-        { "text": "the", "kind": "TERM" },
-        { "text": "lazy", "kind": "TERM" },
-        { "text": "dog", "kind": "TERM" }
+        {
+          "text": "fox",
+          "kind": "TERM"
+        },
+        {
+          "text": "jumps",
+          "kind": "TERM"
+        },
+        {
+          "text": "over",
+          "kind": "TERM"
+        },
+        {
+          "text": "the",
+          "kind": "TERM"
+        },
+        {
+          "text": "lazy",
+          "kind": "TERM"
+        },
+        {
+          "text": "dog",
+          "kind": "TERM"
+        }
       ]
     }
   ]
@@ -327,7 +426,8 @@ curl https://api.ngrams.dev/eng/batch \
 
 # Ngram Request
 
-An ngram request allows you to send an ngram ID and receive a full ngram object with year-based match count information. This type of request is used on https://ngrams.dev to fetch the data backing an ngram's histogram view.
+An ngram request allows you to send an ngram ID and receive a full ngram object with year-based match count information.
+This type of request is used on https://ngrams.dev to fetch the data backing an ngram's histogram view.
 
 ## Endpoint
 
@@ -345,14 +445,16 @@ The label of the corpus to search, see [corpora](#corpora).
 
 **`ngram_id`** `string`
 
-An ngram ID as returned from a search or batch request. Note that the ID of an [abstract ngram](search-settings#abstract-ngram) is always considered unknown, because such ngrams have no year-based match count information.
+An ngram ID as returned from a search or batch request. Note that the ID of
+an [abstract ngram](search-settings#abstract-ngram) is always considered unknown, because such ngrams have no year-based
+match count information.
 
 ## Response
 
 The HTTP status code tells whether a request was successful. A code other than 200 is considered failure.
 
 | Code                        | Body            | Description                  |
-| --------------------------- | --------------- | ---------------------------- |
+|-----------------------------|-----------------|------------------------------|
 | `200 OK`                    | [Ngram](#ngram) | The request was successful.  |
 | `404 Not Found`             | no              | The corpus or ID is unknown. |
 | `500 Internal Server Error` | no              | Try again later.             |
@@ -368,15 +470,21 @@ curl https://api.ngrams.dev/eng/92c668bc012dc3e387ff0c7e791528db
 <details>
 <summary>Response Body</summary>
 
-```json
+```json5
 // Ngram object
 {
   "id": "92c668bc012dc3e387ff0c7e791528db",
   "absTotalMatchCount": 118987,
   "relTotalMatchCount": 5.6675204699428895e-8,
   "tokens": [
-    { "text": "Hello", "kind": "TERM" },
-    { "text": "World", "kind": "TERM" }
+    {
+      "text": "Hello",
+      "kind": "TERM"
+    },
+    {
+      "text": "World",
+      "kind": "TERM"
+    }
   ],
   "stats": [
     {
@@ -438,7 +546,7 @@ The label of the corpus to search, see [corpora](#corpora).
 The HTTP status code tells whether a request was successful. A code other than 200 is considered failure.
 
 | Code                        | Body                        | Description                 |
-| --------------------------- | --------------------------- | --------------------------- |
+|-----------------------------|-----------------------------|-----------------------------|
 | `200 OK`                    | [`CorpusInfo`](#corpusinfo) | The request was successful. |
 | `404 Not Found`             | no                          | The corpus is unknown.      |
 | `500 Internal Server Error` | no                          | Try again later.            |
@@ -454,7 +562,7 @@ curl https://api.ngrams.dev/eng/info
 <details>
 <summary>Response Body</summary>
 
-```json
+```json5
 // CorpusInfo object
 {
   "name": "English",
@@ -513,7 +621,8 @@ curl https://api.ngrams.dev/eng/info
 
 # TotalCounts Request
 
-Get the sum of ngram occurrences by ngram length and year. This data is useful for computing the relative frequencies of ngrams.
+Get the sum of ngram occurrences by ngram length and year. This data is useful for computing the relative frequencies of
+ngrams.
 
 ## Endpoint
 
@@ -532,7 +641,7 @@ The label of the corpus to search, see [corpora](#corpora).
 The HTTP status code tells whether a request was successful. A code other than 200 is considered failure.
 
 | Code                        | Body                          | Description                 |
-| --------------------------- | ----------------------------- | --------------------------- |
+|-----------------------------|-------------------------------|-----------------------------|
 | `200 OK`                    | [`TotalCounts`](#totalcounts) | The request was successful. |
 | `404 Not Found`             | no                            | The corpus is unknown.      |
 | `500 Internal Server Error` | no                            | Try again later.            |
@@ -548,17 +657,37 @@ curl https://api.ngrams.dev/eng/total_counts
 <details>
 <summary>Response Body</summary>
 
-```json
+```json5
 // TotalCounts object
 {
   "minYear": 1470,
   "maxYear": 2019,
   "matchCounts": [
-    [ 984, "…", 22826152232 ],
-    [ 1019, "…", 24012975299 ],
-    [ 984, "…", 22826152232 ],
-    [ 949, "…", 21639329784 ],
-    [ 914, "…", 20458636150 ]
+    [
+      984,
+      "…",
+      22826152232
+    ],
+    [
+      1019,
+      "…",
+      24012975299
+    ],
+    [
+      984,
+      "…",
+      22826152232
+    ],
+    [
+      949,
+      "…",
+      21639329784
+    ],
+    [
+      914,
+      "…",
+      20458636150
+    ]
   ]
 }
 ```
@@ -594,9 +723,11 @@ A container for multiple search results and metadata.
 
 ### Properties
 
-**`results`** `(SearchResponse | ErrorResponse)[]`
+**`results`** `(SearchResult | ErrorResult)[]`
 
-An array of multiple types, aka union. `results[i]` is the outcome of `BatchRequest.queries[i]`. If `results[i].error` exists, the object is an instance of [`ErrorResponse`](#errorresponse), otherwise it is an instance of [`SearchResponse`](#searchresponse).
+An array of multiple types, aka union. `results[i]` is the outcome of `BatchRequest.queries[i]`. If `results[i].error`
+exists, the object is an instance of [`ErrorResult`](#errorresult), otherwise it is an instance of [
+`SearchResult`](#searchresult).
 
 ## CorpusInfo
 
@@ -618,7 +749,8 @@ The label of the corpus — something like "eng", see [corpora](#corpora).
 
 **`stats`** `CorpusStat[5]`
 
-An array of [`CorpusStat`](#corpusstat) objects sorted by ngram length. `stats[0]` refers to the subset of 1-grams, `stats[1]` refers to the subset of 2-grams, and so on.
+An array of [`CorpusStat`](#corpusstat) objects sorted by ngram length. `stats[0]` refers to the subset of 1-grams,
+`stats[1]` refers to the subset of 2-grams, and so on.
 
 ## CorpusStat
 
@@ -678,14 +810,15 @@ A string indicating the type of error. The values are constants to be used for p
 
 **`context`** `string | object` _`optional`_
 
-Provides error-specific context information to be used for advanced programmatic error handling. The exact format is currently work in progress.
+Provides error-specific context information to be used for advanced programmatic error handling. The exact format is
+currently work in progress.
 
 ## ErrorCode
 
 An enum that describes the type of an error. Values are string constants.
 
 | Value                           | Description                                                                |
-| ------------------------------- | -------------------------------------------------------------------------- |
+|---------------------------------|----------------------------------------------------------------------------|
 | `INVALID_PARAMETER.LIMIT`       | Something is wrong with the `limit` parameter.                             |
 | `INVALID_PARAMETER.START`       | Something is wrong with the `start` parameter.                             |
 | `INVALID_QUERY.BAD_ALTERNATION` | The token to the left or right of the `/` operator is invalid.             |
@@ -698,7 +831,7 @@ An enum that describes the type of an error. Values are string constants.
 | `INVALID_UTF8_ENCODING`         | The query string is not in valid UTF-8 encoding.                           |
 | `MISSING_PARAMETER.QUERY`       | The `query` parameter is missing.                                          |
 
-## ErrorResponse
+## ErrorResult
 
 A container for error information and related data.
 
@@ -712,11 +845,14 @@ An error object.
 
 **`queryTokens`** `QueryToken[]` _`optional`_
 
-A representation of the query after tokenization, which is an array of [`QueryToken`](#querytoken) objects. This property is only available if query processing has actually taken place. It is not available if a request was rejected at an earlier stage, e.g. due to missing required parameters.
+A representation of the query after tokenization, which is an array of [`QueryToken`](#querytoken) objects. This
+property is only available if query processing has actually taken place. It is not available if a request was rejected
+at an earlier stage, e.g. due to missing required parameters.
 
 ## Ngram
 
-A representation of an ngram with full year-based match count information. The properties listed below are in addition to the properties of [`NgramLite`](#ngramlite), i.e. `Ngram` extends `NgramLite`.
+A representation of an ngram with full year-based match count information. The properties listed below are in addition
+to the properties of [`NgramLite`](#ngramlite), i.e. `Ngram` extends `NgramLite`.
 
 ### Properties
 
@@ -732,13 +868,18 @@ A light-weight representation of an ngram with basic metadata.
 
 **`id`** `string`
 
-An ID that identifies an ngram uniquely within a corpus. The ID can be used to fetch the corresponding `Ngram` object with full year-based match count information. See [ngram request](#ngram-request) for details. Applications that need a unique ngram ID for the whole dataset can do so by prefixing this ID with the label of the associated corpus, i.e. `{label}_{ngram_id}`.
+An ID that identifies an ngram uniquely within a corpus. The ID can be used to fetch the corresponding `Ngram` object
+with full year-based match count information. See [ngram request](#ngram-request) for details. Applications that need a
+unique ngram ID for the whole dataset can do so by prefixing this ID with the label of the associated corpus, i.e.
+`{label}_{ngram_id}`.
 
 <div style="border-top:1px solid #eee"><br></div>
 
 **`abstract`** `boolean` _`optional`_
 
-Indicates whether the ngram is abstract as a result of applying a filter operation, e.g. result set collapsing. An abstract ngram does not represent an existing ngram from the dataset and hence has no associated year-based match count information. Its ID is nevertheless unique within a corpus. The property is only present if true — absence means false.
+Indicates whether the ngram is abstract as a result of applying a filter operation, e.g. result set collapsing. An
+abstract ngram does not represent an existing ngram from the dataset and hence has no associated year-based match count
+information. Its ID is nevertheless unique within a corpus. The property is only present if true — absence means false.
 
 <div style="border-top:1px solid #eee"><br></div>
 
@@ -782,38 +923,44 @@ The ngram's relative match count. See [Data Model](ngram-dataset#data-model) for
 
 ## NgramToken
 
-A representation of a single token as part of an ngram. It contains basic information like text and type, as well as metadata about its relation to a query, e.g. if the token has been inserted as a result of wildcard application.
+A representation of a single token as part of an ngram. It contains basic information like text and type, as well as
+metadata about its relation to a query, e.g. if the token has been inserted as a result of wildcard application.
 
 ### Properties
 
 **`text`** `string`
 
-The token's text in UTF-8 encoding. For tokens that have a part-of-speech suffix in the original raw data, e.g. `example_NOUN`, this suffix has been removed. The POS tag information is available via the `type` property.
+The token's text in UTF-8 encoding. For tokens that have a part-of-speech suffix in the original raw data, e.g.
+`example_NOUN`, this suffix has been removed. The POS tag information is available via the `type` property.
 
 <div style="border-top:1px solid #eee"><br></div>
 
 **`kind`** [`NgramTokenKind`](#ngramtokenkind)
 
-The token's kind allows to distinguish programmatically between text-like tokens, part-of-speech (POS) tagged tokens, and sentence boundary tags. It can be used to append the original POS tag suffix to the text string or for syntax highlighting when displayed.
+The token's kind allows to distinguish programmatically between text-like tokens, part-of-speech (POS) tagged tokens,
+and sentence boundary tags. It can be used to append the original POS tag suffix to the text string or for syntax
+highlighting when displayed.
 
 <div style="border-top:1px solid #eee"><br></div>
 
 **`inserted`** `boolean` _`optional`_
 
-Indicates whether the token was inserted as a result of applying a `*`, `**`, or `*_ADJ` and friends wildcard. The property is only present if true — absence means false.
+Indicates whether the token was inserted as a result of applying a `*`, `**`, or `*_ADJ` and friends wildcard. The
+property is only present if true — absence means false.
 
 <div style="border-top:1px solid #eee"><br></div>
 
 **`completed`** `boolean` _`optional`_
 
-Indicates whether the token was completed as a result of applying the `~` operator. The property is only present if true, absence means false.
+Indicates whether the token was completed as a result of applying the `~` operator. The property is only present if
+true, absence means false.
 
 ## NgramTokenKind
 
 An enum that describes the type of an ngram token. Values are string constants.
 
 | Value            | Description                        |
-| ---------------- | ---------------------------------- |
+|------------------|------------------------------------|
 | `TERM`           | The token is a regular term.       |
 | `TAGGED_AS_ADJ`  | The token has a POS tag of `ADJ`.  |
 | `TAGGED_AS_ADP`  | The token has a POS tag of `ADP`.  |
@@ -849,7 +996,7 @@ The token's kind tells if the token has been recognized as text-like token or so
 An enum that describes the type of a query token. Values are string constants.
 
 | Value            | Description                         |
-| ---------------- | ----------------------------------- |
+|------------------|-------------------------------------|
 | `TERM`           | The token is a regular query term.  |
 | `STAR`           | The token is the `*` wildcard.      |
 | `STARSTAR`       | The token is the `**` wildcard.     |
@@ -869,7 +1016,7 @@ An enum that describes the type of a query token. Values are string constants.
 | `PREFIX`         | The token has the `~` operator.     |
 | `TERM_GROUP`     | The token is a term group.          |
 
-## SearchResponse
+## SearchResult
 
 A representation of the outcome of a successfully processed query.
 
@@ -889,7 +1036,8 @@ A representation of the result set, which is an array of [`NgramLite`](#ngramlit
 
 **`nextPageToken`** `string` _`optional`_
 
-An opaque token to be used in a follow-up request to fetch the next chunk of the result set. See [pagination](#pagination) for details.
+An opaque token to be used in a follow-up request to fetch the next chunk of the result set.
+See [pagination](#pagination) for details.
 
 <div style="border-top:1px solid #eee"><br></div>
 
@@ -901,7 +1049,8 @@ An absolute URL to issue a follow-up request. See [pagination](#pagination) for 
 
 Represents a lookup table for ngram total match counts by ngram length and year.
 
-The table covers the full range from ngram length 1 to 5 combined with first year to last year of ngram occurrence. For combinations where no total match count is available the value is zero.
+The table covers the full range from ngram length 1 to 5 combined with first year to last year of ngram occurrence. For
+combinations where no total match count is available the value is zero.
 
 ### Properties
 
@@ -921,7 +1070,10 @@ The last year of ngram occurrence.
 
 A matrix of ngram total match counts.
 
-- The first subscript in the range `[0, 4]` denotes the ngram length, with 1-gram counts at index 0, 2-gram counts at index 1, and so on.
-- The second subscript in the range `[0, (maxYear - minYear)]` denotes the year, with `minYear` at index 0, `minYear + 1` at index 1, and so on.
-            
-Example: The total match count of 3-grams for the year 2000 in the English corpus is `matchCounts[2][530]` because `minYear = 1470` and `2000 - minYear = 530`.
+- The first subscript in the range `[0, 4]` denotes the ngram length, with 1-gram counts at index 0, 2-gram counts at
+  index 1, and so on.
+- The second subscript in the range `[0, (maxYear - minYear)]` denotes the year, with `minYear` at index 0,`minYear + 1`
+  at index 1, and so on.
+
+Example: The total match count of 3-grams for the year 2000 in the English corpus is `matchCounts[2][530]` because
+`minYear = 1470` and `2000 - minYear = 530`.
