@@ -310,12 +310,12 @@ The HTTP status code tells whether a request was successful. Invalid request bod
 entirely. If the processing of individual queries fails, the batch response will contain corresponding error information
 for these queries.
 
-| Code                        | Body                              | Description                             |
-|-----------------------------|-----------------------------------|-----------------------------------------|
-| `200 OK`                    | [`BatchResponse`](#batchresponse) | The request was successful.             |
-| `400 Bad Request`           | [`ErrorResult`](#errorresult)     | The request failed due to client error. |
-| `404 Not Found`             | no                                | The corpus is unknown.                  |
-| `500 Internal Server Error` | no                                | Try again later.                        |
+| Code                        | Body                          | Description                             |
+|-----------------------------|-------------------------------|-----------------------------------------|
+| `200 OK`                    | [`BatchResult`](#batchresult) | The request was successful.             |
+| `400 Bad Request`           | [`ErrorResult`](#errorresult) | The request failed due to client error. |
+| `404 Not Found`             | no                            | The corpus is unknown.                  |
+| `500 Internal Server Error` | no                            | Try again later.                        |
 
 ## Example
 
@@ -347,7 +347,7 @@ curl https://api.ngrams.dev/eng/batch \
 <summary>Response Body</summary>
 
 ```json5
-// BatchResponse object
+// BatchResult object
 {
   "results": [
     {
@@ -717,9 +717,9 @@ Enable search flags by adding the respective character sequence to the string.
 - `cs` — Search is **case-sensitive**.
 - `cr` — **Collapse** the **result set** by case-folding and then merging equal ngrams.
 
-## BatchResponse
+## BatchResult
 
-A container for multiple search results and metadata.
+A container for multiple search results.
 
 ### Properties
 
