@@ -719,6 +719,15 @@ Enable search flags by adding the respective character sequence to the string.
 - `cs` — Search is **case-sensitive**.
 - `cr` — **Collapse** the **result set** by case-folding and then merging equal ngrams.
 
+<div style="border-top:1px solid #eee"><br></div>
+
+**`limit`** `number` _`optional`_
+
+The maximum number of ngrams to return per query.
+The limit is applied before ngram filtering or collapsing is performed.
+This means that the actual number of ngrams may be smaller if the `cs` or `cr` flag is set.
+A limit of `0` is mapped to the default value (20).
+
 ## BatchResult
 
 A container for multiple search results.
