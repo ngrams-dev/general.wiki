@@ -142,17 +142,15 @@ Enable search flags by adding the respective character sequence to the string.
   also [here](https://www.compart.com/en/unicode/category).
 - `es` — **Exclude** ngrams from the result set where wildcards matched **sentence boundary tags**, namely \_START\_ and
   \_END\_.
-- `ri` — **Raw** query: Do not **interpret** query operators. No need for escape sequences.
-- `rt` — **Raw** query: Do not **tokenize** query terms. Split only on ASCII whitespace.
-- `rn` — **Raw** query: Do not **normalize** query string characters.
-- `ra` — **Raw** query: **all** (`ri` + `rt` + `rn`)
+- `rq` — **Raw query:** Do not interpret query operators. No need for escape sequences.
 
 <div style="border-top:1px solid #eee"><br></div>
 
 **`limit`** `number` _`optional`_ _`default: 100`_ _`max: 100`_
 
-The maximum number of ngrams to return. The limit is applied before ngram filtering takes place, which means that the
-actual size of the result set could be smaller if any of the flags `cs`, `cr`, `ep`, or `es` is used.
+The maximum number of ngrams to return.
+The limit is applied before ngram filtering or collapsing is performed.
+This means that the actual number of ngrams may be smaller if any of the flags `cs`, `cr`, `ep`, or `es` are set.
 
 <div style="border-top:1px solid #eee"><br></div>
 
@@ -193,6 +191,7 @@ curl -G https://api.ngrams.dev/eng/search \
 // SearchResult object,
 // 2 instead of 3 ngrams due to post-retrieval case-sensitive filtering.
 {
+  "query": "hello *",
   "queryTokens": [
     {
       "text": "hello",
@@ -280,7 +279,7 @@ If a response has no page token, you have reached the end of the result set.
 # Batch Request
 
 A batch request allows you to send up to 100 raw queries at once, which saves a lot of HTTP round trip time compared to
-single search requests. Queries in a batch request implicitly have the `ri` flag set, which means there is no
+single search requests. Queries in a batch request have the `rq` flag implicitly set, which means there is no
 interpretation of query operators. This type of request is most appropriate in situations where the existence or
 frequency of multiple ngrams needs to be checked quickly.
 
@@ -302,7 +301,7 @@ The label of the corpus to search, see [corpora](#corpora).
 
 ## Request Body
 
-[`BatchRequest`](#batchrequest) object
+[`Batch`](#batch) object
 
 ### Response
 
@@ -329,7 +328,7 @@ curl https://api.ngrams.dev/eng/batch \
 <summary><code>path/to/batch.json</code></summary>
 
 ```json5
-// BatchRequest object
+// Batch object
 {
   "flags": "cs",
   "queries": [
@@ -351,6 +350,7 @@ curl https://api.ngrams.dev/eng/batch \
 {
   "results": [
     {
+      "query": "The quick brown",
       "queryTokens": [
         {
           "text": "The",
@@ -391,6 +391,7 @@ curl https://api.ngrams.dev/eng/batch \
       "error": {
         "code": "INVALID_QUERY.TOO_MANY_TOKENS"
       },
+      "query": "fox jumps over the lazy dog",
       "queryTokens": [
         {
           "text": "fox",
@@ -698,9 +699,10 @@ curl https://api.ngrams.dev/eng/total_counts
 
 A complete list of types (schemas) used in this API.
 
-## BatchRequest
+## Batch
 
-A container for multiple queries and search flags.
+A container for multiple queries and search options.
+All queries have the `rq` flag implicitly set, i.e. wildcards are not interpreted.
 
 ### Properties
 
@@ -817,19 +819,20 @@ currently work in progress.
 
 An enum that describes the type of an error. Values are string constants.
 
-| Value                           | Description                                                                |
-|---------------------------------|----------------------------------------------------------------------------|
-| `INVALID_PARAMETER.LIMIT`       | Something is wrong with the `limit` parameter.                             |
-| `INVALID_PARAMETER.START`       | Something is wrong with the `start` parameter.                             |
-| `INVALID_QUERY.BAD_ALTERNATION` | The token to the left or right of the `/` operator is invalid.             |
-| `INVALID_QUERY.BAD_COMPLETION`  | The `~` operator has no prefix in front of it.                             |
-| `INVALID_QUERY.BAD_TERM_GROUP`  | There is an opening token without a matching closing token, or vice versa. |
-| `INVALID_QUERY.NO_TERM`         | The query has no term. At least one term is required.                      |
-| `INVALID_QUERY.TOO_EXPENSIVE`   | The query is too expensive to process and was rejected.                    |
-| `INVALID_QUERY.TOO_MANY_TOKENS` | The query has more than 5 tokens after tokenization.                       |
-| `INVALID_REQUEST_BODY`          | The JSON data in the request body is malformed or has wrong schema.        |
-| `INVALID_UTF8_ENCODING`         | The query string is not in valid UTF-8 encoding.                           |
-| `MISSING_PARAMETER.QUERY`       | The `query` parameter is missing.                                          |
+| Value                           | Description                                               |
+|---------------------------------|-----------------------------------------------------------|
+| `INVALID_BATCH_SIZE`            | Number of queries in a batch request was out-of-range     |
+| `INVALID_PARAMETER.LIMIT`       | `limit` parameter not parsable or out-of-range            |
+| `INVALID_PARAMETER.START`       | `start` parameter is invalid                              |
+| `INVALID_QUERY.BAD_ALTERNATION` | Token to the left or right of the `/` operator is invalid |
+| `INVALID_QUERY.BAD_COMPLETION`  | The `~` operator has no prefix in front of it             |
+| `INVALID_QUERY.BAD_TERM_GROUP`  | Opening quotation mark without closing quotation mark     |
+| `INVALID_QUERY.NO_TERM`         | Query has no search term                                  |
+| `INVALID_QUERY.TOO_EXPENSIVE`   | Query is too expensive to process and was rejected        |
+| `INVALID_QUERY.TOO_MANY_TOKENS` | Query has more than 5 tokens after tokenization           |
+| `INVALID_REQUEST_BODY`          | Body of batch request not parsable or has wrong schema    |
+| `INVALID_UTF8_ENCODING`         | Query string is not in UTF-8 format                       |
+| `MISSING_PARAMETER.QUERY`       | `query` parameter is missing                              |
 
 ## ErrorResult
 
@@ -840,6 +843,12 @@ A container for error information and related data.
 **`error`** [`Error`](#error)
 
 An error object.
+
+<div style="border-top:1px solid #eee"><br></div>
+
+**`query`** `String` _`optional`_
+
+The user query.
 
 <div style="border-top:1px solid #eee"><br></div>
 
@@ -1021,6 +1030,12 @@ An enum that describes the type of a query token. Values are string constants.
 A representation of the outcome of a successfully processed query.
 
 ### Properties
+
+**`query`** `String`
+
+The user query.
+
+<div style="border-top:1px solid #eee"><br></div>
 
 **`queryTokens`** `QueryToken[]`
 
