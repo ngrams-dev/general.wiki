@@ -1,6 +1,6 @@
 The dataset backing NGRAMS is the [Google Books Ngram Dataset v3](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html) which is the largest publicly available source of ngram data. It contains word ngrams of length 1 to 5 extracted from books digitized by Google up to and including the year 2019. The dataset was released in February 2020.
 
-At the moment NGRAMS indexes the `English`, `German`, and `Russian` corpora. [Contact us](mailto:contact@ngrams.dev) if you need support for other languages.
+At the moment NGRAMS indexes the `English`, `German`, `Hebrew`, and `Russian` corpora. [Contact us](mailto:contact@ngrams.dev) if you need support for other languages.
 
 # Data Model
 
@@ -137,4 +137,5 @@ The following table gives and overview of the number of ngrams that have been in
 | :---------------------- | ------: | ------: |-------: | ------: | ------: | ---------: |
 | English                 |  76.9 M |   1.6 B |  11.8 B |   5.1 B |   5.0 B | **23.6 B** |
 | German                  |  38.8 M | 686.9 M |   2.8 B | 699.1 M | 409.2 M |  **4.7 B** |
+| Hebrew                  |   2.8 M |  43.8 M |  66.4 M |   7.6 M |   3.5 M |  **124 M** |
 | Russian                 |  12.8 M | 313.0 M | 973.9 M | 181.0 M |  97.5 M |  **1.6 B** |
